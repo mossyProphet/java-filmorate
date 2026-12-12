@@ -26,4 +26,10 @@ public class ErrorHandler {
                 .orElse("Ошибка валидации");
         return Map.of("error", message);
     }
+
+    @ExceptionHandler(NotFoundException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public Map<String, String> handleNotFoundException(NotFoundException e) {
+        return Map.of("error", e.getMessage());
+    }
 }
